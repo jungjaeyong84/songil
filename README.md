@@ -1,37 +1,41 @@
-# 손길 · songil
+# Songil · 손길
 
-> 패스오더에서 어제 마신 커피 찾아줘.
+**English** · [한국어](README.ko.md)
 
-주문내역이 열리고 목록이 올라가더니 메뉴 이름이 보였다. 그런데 손길은 시간이 다 됐다며 답을 못 했다.
+> What coffee did I order yesterday?
 
-237번 빌드에서 생긴 일이다. 지금은 손길 대화창에 메뉴 이름이 찍혀야 초시계를 멈춘다. 내가 시킨 건 손길이 찾아서 나한테 알려 주는 데까지니까.
+On build 237, I watched the order history scroll past. There was the name of my coffee, right on the screen. Then Songil timed out.
 
-손길은 내가 아이폰과 맥에 말이나 글로 일을 시키려고 만드는 앱이다. 코덱스가 화면을 보고 다음에 뭘 할지 고른다. 한번 누르거나 밀고 나면 화면을 다시 읽는다.
+I'd seen the answer. I was still waiting for my phone to tell me.
 
-요즘은 어제 주문한 커피를 찾는 일로 시험하고 있다. 시작하기 전에 굳이 주문내역에서 **기간 설정**을 열어 둔다. 폰을 쓰다가 다른 일을 보고 돌아오면 이런 창이 그대로 남아 있을 때가 많다.
+Songil is a personal project for controlling an iPhone and a Mac by voice or text. Codex looks at the screen, picks the next action, then checks what actually changed.
 
-## 스크롤을 잘못 세고 있었다
+Watching Skydive and [Mobile Dive](https://github.com/PallavAg/mobile-dive) made me curious about what happens after the demo. What if I left the app halfway through something? What if I asked the same question twice in a row? Songil is my own independent experiment.
 
-한번은 기록에 분명히 스크롤이 한 번 찍혔는데 주문내역은 한 줄도 안 움직였다. 기간 설정창을 끌어내린 게 그 한 번이었다.
+## I was counting the wrong scroll
 
-지금은 창이 닫혔는지, 목록에서 보이던 줄이 옮겨 갔는지 따로 확인한다. 어제 날짜가 보이면 일단 멈춘다. 메뉴를 고르고 나면 코덱스에 새 화면을 보여 준다. 앞서 고른 답을 알려 주지 않고 날짜와 메뉴가 같은 주문에 있는지 다시 묻는다.
+I test this in PassOrder, a coffee ordering app. Before each run I open the date filter and leave it there. That's about how tidy I leave my phone.
 
-## 한 번 더 시켜 봤다
+One run logged a successful scroll, but the first order hadn't moved a pixel. The swipe had pulled down the date filter.
 
-246번 빌드는 **42.3초** 만에 **아메리카노**라고 답했다. 두 번째는 27.6초 만에 요청 제한에 걸렸다. 서버는 500초 뒤에 다시 요청하라고 했다.
+Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. After it picks a drink, I give Codex a fresh look at the screen without showing it the first answer. It has to find the date and drink on the same order.
 
-| 실기기 시험 | 창 닫힘 | 목록 이동 | 모델 호출 시도 | 결과 |
+## Ask twice
+
+Build 246 answered **Americano** in **42.3 seconds**. The next time I asked, the server told me to wait 500 seconds.
+
+| iPhone run | Sheets closed | List scrolls | Attempted model calls | Outcome |
 | --- | ---: | ---: | ---: | --- |
-| 첫 번째 | 1 | 2 | 4 | 42.3초 · 아메리카노 |
-| 두 번째 | 1 | 1 | 2 | 27.6초에 HTTP 429로 중단 |
+| 1 | 1 | 2 | 4 | Americano in 42.3 s |
+| 2 | 1 | 1 | 2 | HTTP 429 after 27.6 s |
 
-아이폰을 맥에 케이블로 연결해 시작 화면을 준비하고 명령을 넣었다. 화면은 아이폰에서 조작했고, 판단은 서버의 코덱스가 맡았다. 맥용 손길은 꺼 뒀다. 5G 연결은 실행기 시작과 끝에 확인했다.
+The iPhone was plugged into a Mac for setup and launch. The iPhone performed the gestures. Codex ran on the server. The Mac app was closed. I checked for 5G when the iPhone runner started and finished.
 
-[빌드별 실험 노트와 실패 기록](docs/trials.md)
+[Field notes, including the runs that failed](docs/trials.md)
 
-## 직접 망가뜨려 보기
+## Break it yourself
 
-이틀 연속 아메리카노를 마셨다고 하자. 처음 읽었을 땐 주문 날짜가 ‘어제’였는데 다시 보니 ‘그제’다. 메뉴 이름은 똑같다. 이걸 성공으로 쳐도 될까?
+Say you ordered the same drink two days in a row. The second time you look, the menu still says Americano, but the date has changed. Should the answer count?
 
 ```sh
 git clone https://github.com/jungjaeyong84/songil.git
@@ -40,12 +44,12 @@ python3 replay.py
 python3 replay.py changed
 ```
 
-두 번째 실행에선 날짜가 달라져 답을 보류한다. `changed` 대신 `stuck`을 넣으면 창만 닫히고 목록은 멈춰 있던 상황을 볼 수 있다. `popup`은 새 창이 끼어드는 경우, `limit`은 검증 도중 요청 제한이 걸리는 경우다.
+The second run withholds the answer. Try `stuck` to see the sheet close without the list moving, `popup` for an interruption, or `limit` for a simulated rate limit during verification.
 
-파이썬 3.9 이상이면 된다. 가상 주문 몇 줄로 판정 과정을 살펴보는 예제라 아이폰이나 API 키가 필요 없다. 전체 테스트는 아래 명령으로 실행한다.
+The replay uses invented orders and a few lines of Python to illustrate the checks. It runs offline with Python 3.9 or later. No phone or API key required.
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-여기에는 개발 기록과 재현 예제를 올렸다. 손길 앱 본체와 설치 파일은 공개하지 않았다.
+This repo contains my field notes and a runnable replay. The app source and signed builds are private.

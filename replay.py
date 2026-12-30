@@ -78,17 +78,42 @@ def judge(before: Frame, opened: Frame, moved: Frame, check: Frame | None,
     return result
 
 
+EN = {
+    "기간 설정": "Date filter", "새 안내": "New popup",
+    "오늘": "Today", "어제": "Yesterday", "그제": "Two days ago",
+    "수령": "Picked up", "아메리카노": "Americano",
+    "창이 닫혔는지 확인 못 함": "Sheet dismissal unconfirmed",
+    "다른 창이 목록을 가림": "A popup covers the list",
+    "목록 이동 미확인": "No confirmed list movement",
+    "해당 날짜의 수령 건을 하나로 좁히지 못함": "No unique pickup on that date",
+    "검증 중 429 (모의 응답)": "Simulated HTTP 429 during verification",
+    "다시 읽었을 때 날짜·메뉴·수령 상태가 일치하지 않음": "Date, drink or pickup status changed",
+}
+
+
 if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(description="Replay a synthetic coffee lookup / 커피 조회 재현")
     parser.add_argument("scene", choices=SCENES, nargs="?", default="ok")
-    frames = SCENES[parser.parse_args().scene]
-    for step, frame in zip(("처음", "창 닫기", "목록 이동", "다시 읽기"), frames):
+    parser.add_argument("--ko", action="store_true", help="한국어로 보기")
+    args = parser.parse_args()
+    frames = SCENES[args.scene]
+
+    def tr(text):
+        return text if args.ko else EN.get(text, text)
+
+    steps = ("처음", "창 닫기", "목록 이동", "다시 읽기") if args.ko else (
+        "Start", "Dismiss", "Scroll", "Verify")
+    for step, frame in zip(steps, frames):
         if frame is None:
             text = "429"
         else:
-            text = frame.sheet or " / ".join(
-                f"{r.day} {r.menu} ({r.status}, 위치 {y})" for r, y in frame.rows)
-        print(f"{step:<7} {text}")
+            text = tr(frame.sheet) or " / ".join(
+                f"{tr(r.day)} {tr(r.menu)} ({tr(r.status)}, y={y})" for r, y in frame.rows)
+        print(f"{step:<8} {text}")
     result = judge(*frames)
-    print(f"창 닫힘 {result.closed}회 · 목록 이동 {result.moved}회")
-    print("답변 · " + result.answer if result.answer else "보류 · " + result.reason)
+    if args.ko:
+        print(f"창 닫힘 {result.closed}회 · 목록 이동 {result.moved}회")
+        print("답변 · " + result.answer if result.answer else "보류 · " + result.reason)
+    else:
+        print(f"Sheets closed: {result.closed} · List scrolls: {result.moved}")
+        print("Answer: " + tr(result.answer) if result.answer else "Withheld: " + tr(result.reason))

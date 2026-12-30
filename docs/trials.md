@@ -1,38 +1,38 @@
-# 커피 조회 실험 노트
+[Songil](../README.md) · [한국어](trials.ko.md)
 
-## 어디서 시계를 멈출까
+# The coffee test
 
-명령을 보낸 순간부터 손길 대화창에 메뉴가 적힐 때까지 잰다. 성공 조건은 기간 설정창이 닫히고, 주문 목록이 실제로 움직이고, 어제 받은 커피 메뉴를 60초 안에 답하는 것이다. 그 사이에 요청 제한이 한 번이라도 나오면 실패로 기록한다. 주문이나 결제는 하지 않는다.
+I start the clock when I send the question and stop when Songil replies with the drink. A pass requires closing the date filter, moving the list, and answering within 60 seconds without an HTTP 429. No orders are placed.
 
-준비 도구가 창을 여는 시간은 뺐다. 앱 전환, 화면 판독, 모델 응답 대기는 포함했다. 서버가 재시도를 막은 시간은 다음 회차 사이의 대기다. 그만큼 기다린 뒤 성공해도 연속 성공으로 세지 않는다.
+Setup is outside the timer. App switching, screen reads and model latency are inside it. A server-requested wait between runs breaks the streak, even if the next run passes.
 
-## 기억에 남는 빌드
+## What changed
 
-| 빌드 | 관찰 |
+| Build | Observation |
 | --- | --- |
-| 234 | 기간 설정창만 내려갔다. 창과 목록을 같은 스크롤로 세면 이런 실패를 놓친다. |
-| 237 | 목록은 두 번 움직였다. 58.1초에 시간이 초과됐다. 메뉴는 주문내역에만 보였다. |
-| 238 | 41.5초에 답했다. 시작할 때 이미 창이 닫혀 있어 같은 조건의 기록에서 뺐다. |
-| 244 | 두 번 다 다섯 번째 화면 판단에서 서버가 요청을 제한했다. |
-| 245 | 목록 제목, 방향, 목표 날짜를 코덱스가 정하고 조건이 맞을 때만 다음 화면으로 이동했다. 첫 단건은 56.2초에 답했다. |
-| 246 | 같은 사람이 같은 조회를 다시 하면 직전에 확인한 대상 앱을 재사용한다. 화면과 답은 매번 새로 확인한다. 모델이 허용할 수 있는 추가 목록 이동은 두 번에서 세 번으로 늘렸다. |
+| 234 | The sheet moved. The list didn't. A single scroll counter hid the difference. |
+| 237 | Two list scrolls. I saw the drink in the app. Songil timed out at 58.1 s. |
+| 238 | Answered in 41.5 s, but the sheet was already closed. Excluded. |
+| 244 | Both runs hit HTTP 429 on the fifth screen decision. |
+| 245 | Codex could specify a list title, a direction and a target date. The phone checked those conditions before continuing. A separate initial trial took 56.2 s. |
+| 246 | An exact repeat from the same requester can reuse the last verified app choice for up to 15 minutes on the same day. Screens and answers are read again. Codex can authorize up to three additional moves instead of two. |
 
-## 반복해서 시킨 결과
+## Repeat runs
 
-245의 첫 단건은 아래 세 번에 포함하지 않았다. 대기 시간은 서버가 전달한 값이다.
+The first 245 trial above is separate. Waits below come from server responses.
 
-| 빌드 | 회차 | 답 또는 중단 지점 | 서버 대기 |
+| Build | Run | Answer or stopping point | Requested wait |
 | --- | ---: | --- | ---: |
-| 245 | 1 | 명령 해석 중 429 | 428초 |
-| 245 | 2 | 51.3초에 아메리카노, 호출 5회 | — |
-| 245 | 3 | 명령 해석 중 429 | 524초 |
-| 246 | 1 | 42.3초에 아메리카노, 호출 4회 | — |
-| 246 | 2 | 27.6초에 화면 판단 중 429 | 500초 |
+| 245 | 1 | 429 interpreting the request | 428 s |
+| 245 | 2 | Americano in 51.3 s, 5 calls | — |
+| 245 | 3 | 429 interpreting the request | 524 s |
+| 246 | 1 | Americano in 42.3 s, 4 calls | — |
+| 246 | 2 | 429 during screen analysis at 27.6 s | 500 s |
 
-두 빌드의 성공 회차에서 목록을 움직인 횟수는 각각 세 번, 두 번이었다. 같은 창을 열고 시작해도 뒤에 남아 있는 목록 위치가 조금씩 달랐다. 9초 차이가 전부 코드 덕분이라고 말하기는 어렵다.
+The successful 245 run took three list scrolls. The first 246 run took two. Even with the filter open, the underlying list started at slightly different positions. I can't attribute the full nine seconds to the code change.
 
-246의 두 번째 조회는 명령 해석 호출을 아꼈다. 그래도 화면 판단 중 제한을 만났다. 호출 수는 앱이 집계한 시도 횟수다. 서버가 요청 수와 처리량 중 어느 쪽에 제한을 걸었는지는 아직 모른다.
+The second 246 run skipped the initial model call for app selection. It still hit a limit during screen analysis. The app counts attempted calls. I don't know what the server meters.
 
-## 다음 실험
+## What I'd try next
 
-앱을 다시 열었을 때 어제 주문이 이미 보이는 경우, 같은 메뉴가 여러 날짜에 있는 경우, 이동 직후에 새 창이 뜨는 경우를 나눠 보고 싶다. 특히 마지막 경우에는 이전 화면에서 정한 다음 동작을 버리는지도 확인해야 한다.
+Start with yesterday's order already in view, put the same drink on different dates, then interrupt a scroll with a new sheet. In the last case I'd want to see the phone discard its previous plan.
