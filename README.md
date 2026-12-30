@@ -18,7 +18,7 @@ I test this in PassOrder, a coffee ordering app. Before each run I open the date
 
 One run logged a successful scroll, but the first order hadn't moved a pixel. The swipe had pulled down the date filter.
 
-Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. After it picks a drink, I give Codex a fresh look at the screen without showing it the first answer. It has to find the date and drink on the same order.
+Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. Codex reads the drink from a fresh screen. The phone then compares where the date and drink sit on that screen to check that they belong to the same order. Only if the positions are ambiguous does Codex take a second, independent look, without seeing the first answer.
 
 ## 251
 
@@ -30,7 +30,7 @@ Three runs in a row, each starting with the date filter open. Between them I onl
 | 2 | 63 s | Americano in 32.4 s |
 | 3 | 57 s | Americano in 33.7 s |
 
-**3/3** on the phone, with no HTTP 429. Each time the filter closed and the list moved once. Runs 2 and 3 reused the previous scroll decision on the same screen. The model still read the drink again each time, while the phone checked the date and position. Those two runs used one model call each, so there was no second model reading.
+**3/3** on the phone, with no HTTP 429. Each time the filter closed and the list moved once. In every run the model read the answer once, fresh, and the phone checked the on-screen positions of the date and drink. All three skipped the second model check. Run 1 made two model calls: one to decide the scroll, one to read the answer. Runs 2 and 3 reused the earlier conditional scroll decision and made one call each, for the answer.
 
 An earlier 251 set also answered three times, but the list never moved. I left it out. Both orders in this test were the same drink, so I can't say yet whether it tells different drinks apart. I still don't know what the server meters.
 
