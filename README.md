@@ -28,6 +28,9 @@ Build 246 answered **Americano** in **42.3 seconds**. The next time I asked, the
 | --- | ---: | ---: | ---: | --- |
 | 1 | 1 | 2 | 4 | Americano in 42.3 s |
 | 2 | 1 | 1 | 2 | HTTP 429 after 27.6 s |
+| 3 | 1 | 3 | 4 | Stopped at 46.4 s before identifying the drink |
+
+One pass out of three. I waited out the server limit before run 3. That time, the app set aside one call to check the answer and ran out of calls to find one.
 
 The iPhone was plugged into a Mac for setup and launch. The iPhone performed the gestures. Codex ran on the server. The Mac app was closed. I checked for 5G when the iPhone runner started and finished.
 

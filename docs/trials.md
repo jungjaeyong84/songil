@@ -28,6 +28,7 @@ The first 245 trial above is separate. Waits below come from server responses.
 | 245 | 3 | 429 interpreting the request | 524 s |
 | 246 | 1 | Americano in 42.3 s, 4 calls | — |
 | 246 | 2 | 429 during screen analysis at 27.6 s | 500 s |
+| 246 | 3 | After the wait, the app hit its own exploration budget at 46.4 s. No answer. | — |
 
 The successful 245 run took three list scrolls. The first 246 run took two. Even with the filter open, the underlying list started at slightly different positions. I can't attribute the full nine seconds to the code change.
 
