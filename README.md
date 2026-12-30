@@ -20,21 +20,21 @@ One run logged a successful scroll, but the first order hadn't moved a pixel. Th
 
 Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. After it picks a drink, I give Codex a fresh look at the screen without showing it the first answer. It has to find the date and drink on the same order.
 
-## 250
+## 251
 
-Every run started with the date filter open. The first one answered in 43.4 seconds. The next started 1 minute 25 seconds after it and hit HTTP 429 before touching the screen.
+Three runs in a row, each starting with the date filter open. Between them I only read the result and put the starting screen back. No waiting for a limit to clear.
 
 | Run | Since previous start | Outcome |
 | --- | ---: | --- |
-| 1 | — | Americano in 43.4 s |
-| 2 | 1 min 25 s | 10.7 s · HTTP 429, no answer |
-| 3 | 8 min 44 s | Americano in 49.1 s |
-| 4 | 10 min 17 s | Americano in 50.2 s |
-| 5 | 10 min 14 s | Americano in 51.1 s |
+| 1 | — | Americano in 35.6 s |
+| 2 | 63 s | Americano in 32.4 s |
+| 3 | 57 s | Americano in 33.7 s |
 
-**4/5** on the phone, but not three in a row back to back. The last three passed with roughly 9 to 10 minutes between starts. I don't know what the server meters.
+**3/3** on the phone, with no HTTP 429. Each time the filter closed and the list moved once. Runs 2 and 3 reused the previous scroll decision on the same screen. The model still read the drink again each time, while the phone checked the date and position. Those two runs used one model call each, so there was no second model reading.
 
-I used a physical iPhone plugged into a Mac and checked for 5G at the start and finish.
+An earlier 251 set also answered three times, but the list never moved. I left it out. Both orders in this test were the same drink, so I can't say yet whether it tells different drinks apart. I still don't know what the server meters.
+
+I used a physical iPhone connected by cable and checked for 5G at the start and finish.
 
 [Field notes, including the runs that failed](docs/trials.md)
 

@@ -17,6 +17,7 @@ Setup is outside the timer. App switching, screen reads and model latency are in
 | 245 | Codex could specify a list title, a direction and a target date. The phone checked those conditions before continuing. A separate initial trial took 56.2 s. |
 | 246 | An exact repeat from the same requester can reuse the last verified app choice for up to 15 minutes on the same day. Screens and answers are read again. Codex can authorize up to three additional moves instead of two. |
 | 250 | If Codex itself chooses to scroll, seeing the target date on the starting screen no longer cancels the follow-up moves. After each move, the phone still stops as soon as the date appears. |
+| 251 | On the same screen, Songil can reuse its previous scroll decision. The model reads the drink again each time. The phone checks the date and position. |
 
 ## Repeat runs
 
@@ -75,6 +76,28 @@ Every run started with the date filter open. The gap is measured from one start 
 I used a physical iPhone connected by cable and checked for 5G at the start and finish. Runs 3 to 5 reused the earlier interpretation of the request.
 
 This is one task on one phone. All four answers passed the app's separate verification step, but nobody compared them with the screen by hand. The privacy stop from 249 didn't come back. I haven't fixed its cause.
+
+## 251
+
+The first set answered Americano in 40.0, 31.5 and 29.4 seconds. The list didn't scroll in any of them, so none meet the pass criteria. Excluded.
+
+I revised 251 and ran the same request three times in a row, with the date filter open at each start. Between runs I only read the result and restored the starting screen. There was no wait for a rate limit.
+
+| Run | Since previous start | Sheets closed | List scrolls | Model calls attempted | Outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 | — | 1 | 1 | 2 | Americano in 35.6 s |
+| 2 | 63 s | 1 | 1 | 1 | Americano in 32.4 s |
+| 3 | 57 s | 1 | 1 | 1 | Americano in 33.7 s |
+
+**3/3** on the phone, back to back, with no new HTTP 429. Runs 2 and 3 reused the previous scroll decision on the same screen. The model still read the drink fresh in every run, and the phone checked the date and position. With one call each, runs 2 and 3 had no second model reading.
+
+I used a physical iPhone connected by cable and checked for 5G at the start and finish.
+
+What this doesn't show:
+
+- The list didn't have far to go. Part of the menu text was already visible near the bottom once the sheet closed. The scroll was there to check the cut-off row.
+- Both orders were the same drink. Telling different drinks apart is untested.
+- Three runs without a 429 don't explain the earlier ones. I still don't know what the server meters or where the limit is.
 
 ## What I'd try next
 
