@@ -36,6 +36,8 @@ The iPhone was plugged into a Mac for setup and launch. The iPhone performed the
 
 [Field notes, including the runs that failed](docs/trials.md)
 
+[Build 247 · The clock moved. Did the list?](docs/viewport.md) — What I took from Mobile Dive, Skydive for iOS and PhoneDive. Tested on synthetic frames so far.
+
 ## Break it yourself
 
 Say you ordered the same drink two days in a row. The second time you look, the menu still says Americano, but the date has changed. Should the answer count?
