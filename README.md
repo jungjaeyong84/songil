@@ -20,19 +20,21 @@ One run logged a successful scroll, but the first order hadn't moved a pixel. Th
 
 Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. After it picks a drink, I give Codex a fresh look at the screen without showing it the first answer. It has to find the date and drink on the same order.
 
-## 247
+## 250
 
-I opened the date filter at the top of the list before each run. On the first try, Songil scrolled three times. On the second, it didn't get as far as closing the filter.
+Every run started with the date filter open. The first one answered in 43.4 seconds. The next started 1 minute 25 seconds after it and hit HTTP 429 before touching the screen.
 
-| Run | Sheets closed | List scrolls | Model calls attempted | Outcome |
-| --- | ---: | ---: | ---: | --- |
-| 1 | 1 | 3 | 4 | 47.4 s · No answer. One call reserved for verification. |
-| 2 | 0 | 0 | 2 | 14.0 s · HTTP 429 on the first screen decision. |
-| 3 | 1 | 3 | 4 | 48.0 s · Stopped at the same point as run 1. |
+| Run | Since previous start | Outcome |
+| --- | ---: | --- |
+| 1 | — | Americano in 43.4 s |
+| 2 | 1 min 25 s | 10.7 s · HTTP 429, no answer |
+| 3 | 8 min 44 s | Americano in 49.1 s |
+| 4 | 10 min 17 s | Americano in 50.2 s |
+| 5 | 10 min 14 s | Americano in 51.1 s |
 
-**0/3** on the phone. I waited out the 500 seconds the server requested after run 2. Runs 1 and 3 hit a different limit, one I wrote myself. Picking the app used one call, closing the sheet used another, and two more went into scrolling. The phone made the third scroll on an existing instruction. I had saved a call to check the answer, but there was no answer to check.
+**4/5** on the phone, but not three in a row back to back. The last three passed with roughly 9 to 10 minutes between starts. I don't know what the server meters.
 
-The iPhone was plugged into a Mac for setup and launch. The iPhone performed the gestures. Codex ran on the server. The Mac app was closed. I checked for 5G when the iPhone runner started and finished.
+I used a physical iPhone plugged into a Mac and checked for 5G at the start and finish.
 
 [Field notes, including the runs that failed](docs/trials.md)
 

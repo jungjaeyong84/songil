@@ -16,6 +16,7 @@ Setup is outside the timer. App switching, screen reads and model latency are in
 | 244 | Both runs hit HTTP 429 on the fifth screen decision. |
 | 245 | Codex could specify a list title, a direction and a target date. The phone checked those conditions before continuing. A separate initial trial took 56.2 s. |
 | 246 | An exact repeat from the same requester can reuse the last verified app choice for up to 15 minutes on the same day. Screens and answers are read again. Codex can authorize up to three additional moves instead of two. |
+| 250 | If Codex itself chooses to scroll, seeing the target date on the starting screen no longer cancels the follow-up moves. After each move, the phone still stops as soon as the date appears. |
 
 ## Repeat runs
 
@@ -45,6 +46,35 @@ I opened the date filter at the top of the list before each run. On the first tr
 | 3 | 1 | 3 | 4 | 48.0 s · Stopped at the same point as run 1. |
 
 **0/3** on the phone. I waited out the 500 seconds the server requested after run 2. Runs 1 and 3 hit a different limit, one I wrote myself. Picking the app used one call, closing the sheet used another, and two more went into scrolling. The phone made the third scroll on an existing instruction. I had saved a call to check the answer, but there was no answer to check.
+
+## 248 and 249
+
+| Build | Run | Stopping point | Requested wait |
+| --- | ---: | --- | ---: |
+| 248 | 1 | 18.3 s · HTTP 429 | 145 s |
+| 248 | 2 | 43.0 s · Stopped on a screen change | — |
+| 249 | 1 | 20.4 s · Stopped by the app's privacy check | — |
+| 249 | 2 | 33.3 s · HTTP 429 | 517 s |
+
+**0/2** on each build.
+
+## 250
+
+Every run started with the date filter open. The gap is measured from one start to the next.
+
+| Run | Since previous start | Sheets closed | List scrolls | Model calls attempted | Outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 | — | 1 | 1 | 5 | Americano in 43.4 s |
+| 2 | 1 min 25 s | 0 | 0 | 1 | 10.7 s · HTTP 429 before any screen action |
+| 3 | 8 min 44 s | 1 | 3 | 4 | Americano in 49.1 s |
+| 4 | 10 min 17 s | 1 | 3 | 4 | Americano in 50.2 s |
+| 5 | 10 min 14 s | 1 | 3 | 4 | Americano in 51.1 s |
+
+**4/5** on the phone, all four under 60 seconds. The immediate repeat failed, so this is not three back-to-back passes. Runs 3 to 5 passed with longer gaps between starts. I waited as long as the server asked. I still don't know what it meters.
+
+I used a physical iPhone connected by cable and checked for 5G at the start and finish. Runs 3 to 5 reused the earlier interpretation of the request.
+
+This is one task on one phone. All four answers passed the app's separate verification step, but nobody compared them with the screen by hand. The privacy stop from 249 didn't come back. I haven't fixed its cause.
 
 ## What I'd try next
 
