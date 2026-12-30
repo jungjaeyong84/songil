@@ -20,23 +20,23 @@ One run logged a successful scroll, but the first order hadn't moved a pixel. Th
 
 Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. After it picks a drink, I give Codex a fresh look at the screen without showing it the first answer. It has to find the date and drink on the same order.
 
-## Ask twice
+## 247
 
-Build 246 answered **Americano** in **42.3 seconds**. The next time I asked, the server told me to wait 500 seconds.
+I opened the date filter at the top of the list before each run. On the first try, Songil scrolled three times. On the second, it didn't get as far as closing the filter.
 
-| iPhone run | Sheets closed | List scrolls | Attempted model calls | Outcome |
+| Run | Sheets closed | List scrolls | Model calls attempted | Outcome |
 | --- | ---: | ---: | ---: | --- |
-| 1 | 1 | 2 | 4 | Americano in 42.3 s |
-| 2 | 1 | 1 | 2 | HTTP 429 after 27.6 s |
-| 3 | 1 | 3 | 4 | Stopped at 46.4 s before identifying the drink |
+| 1 | 1 | 3 | 4 | 47.4 s · No answer. One call reserved for verification. |
+| 2 | 0 | 0 | 2 | 14.0 s · HTTP 429 on the first screen decision. |
+| 3 | 1 | 3 | 4 | 48.0 s · Stopped at the same point as run 1. |
 
-One pass out of three. I waited out the server limit before run 3. That time, the app set aside one call to check the answer and ran out of calls to find one.
+**0/3** on the phone. I waited out the 500 seconds the server requested after run 2. Runs 1 and 3 hit a different limit, one I wrote myself. Picking the app used one call, closing the sheet used another, and two more went into scrolling. The phone made the third scroll on an existing instruction. I had saved a call to check the answer, but there was no answer to check.
 
 The iPhone was plugged into a Mac for setup and launch. The iPhone performed the gestures. Codex ran on the server. The Mac app was closed. I checked for 5G when the iPhone runner started and finished.
 
 [Field notes, including the runs that failed](docs/trials.md)
 
-[Build 247 · The clock moved. Did the list?](docs/viewport.md) — What I took from Mobile Dive, Skydive for iOS and PhoneDive. Tested on synthetic frames so far.
+[Build 247 · The clock moved. Did the list?](docs/viewport.md) — What I took from Mobile Dive, Skydive for iOS and PhoneDive.
 
 ## Break it yourself
 

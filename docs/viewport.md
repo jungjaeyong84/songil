@@ -14,7 +14,7 @@ Songil builds a 48 × 80 grayscale thumbnail in memory. It compares tiles across
 
 After a sheet disappears, Songil compares successive views before it continues. If the same two list views and scroll directions repeat, it stops before the fourth gesture. The clock is a test case, not a diagnosis of the failure on 246.
 
-Nine new synthetic checks passed in the Swift app project. Build 247 hasn't been measured on the phone yet.
+Nine new synthetic checks passed in the Swift app project. I also ran 247 [three times on the phone](trials.md#247).
 
 The [small replay](../viewport.py) illustrates the comparison with invented rows and grayscale values. Try `python3 viewport.py`. This doesn't run the iPhone app or measure its speed.
 
@@ -32,6 +32,6 @@ The [small replay](../viewport.py) illustrates the comparison with invented rows
 
 창이 사라진 뒤에는 연달아 읽은 화면이 안정됐는지 확인한다. 같은 두 목록 화면과 스크롤 방향이 반복되면 네 번째 동작 전에 멈춘다. 그림이 비슷하다는 이유만으로 답을 고르지는 않는다. 시계는 시험에 쓴 예시다. 246에서 시계 때문에 판단을 버렸는지는 모른다.
 
-손길의 스위프트 프로젝트에서 새로 추가한 합성 검사 9개를 통과했다. 247의 실기기 성능은 아직 확인하지 않았다.
+손길의 스위프트 프로젝트에서 새로 추가한 합성 검사 9개를 통과했다. 247로 [실기기 시험도 세 번 했다](trials.ko.md#247).
 
 `python3 viewport.py --ko`로 [비교 예제](../viewport.py)를 실행할 수 있다. 가상의 행과 밝기 값만 써서 아이폰에서 얼마나 빨라지는지는 알 수 없다.

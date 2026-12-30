@@ -34,6 +34,18 @@ The successful 245 run took three list scrolls. The first 246 run took two. Even
 
 The second 246 run skipped the initial model call for app selection. It still hit a limit during screen analysis. The app counts attempted calls. I don't know what the server meters.
 
+## 247
+
+I opened the date filter at the top of the list before each run. On the first try, Songil scrolled three times. On the second, it didn't get as far as closing the filter.
+
+| Run | Sheets closed | List scrolls | Model calls attempted | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 1 | 3 | 4 | 47.4 s · No answer. One call reserved for verification. |
+| 2 | 0 | 0 | 2 | 14.0 s · HTTP 429 on the first screen decision. |
+| 3 | 1 | 3 | 4 | 48.0 s · Stopped at the same point as run 1. |
+
+**0/3** on the phone. I waited out the 500 seconds the server requested after run 2. Runs 1 and 3 hit a different limit, one I wrote myself. Picking the app used one call, closing the sheet used another, and two more went into scrolling. The phone made the third scroll on an existing instruction. I had saved a call to check the answer, but there was no answer to check.
+
 ## What I'd try next
 
 Start with yesterday's order already in view, put the same drink on different dates, then interrupt a scroll with a new sheet. In the last case I'd want to see the phone discard its previous plan.
