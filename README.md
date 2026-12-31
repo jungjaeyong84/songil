@@ -12,6 +12,14 @@ Songil is a personal AI assistant I'm building to control iPhone and Mac apps by
 
 Watching Skydive and [Mobile Dive](https://github.com/PallavAg/mobile-dive) made me curious about what happens after the demo. What if I left the app halfway through something? What if I asked the same question twice in a row? Songil is my own independent experiment.
 
+## How the iPhone and Mac AI agent is built
+
+One shared core, a thin layer each for the Mac and the iPhone, then the apps.
+
+[![Songil architecture for controlling iPhone and Mac apps](docs/images/songil-architecture.png)](docs/architecture.md)
+
+[How it fits together, and what's still untested](docs/architecture.md)
+
 ## I was counting the wrong scroll
 
 I test this in PassOrder, a coffee ordering app. Before each run I open the date filter and leave it there. That's about how tidy I leave my phone.
@@ -34,7 +42,7 @@ On New Year's Eve I started over with a much smaller app. It runs as an XCUITest
 
 The last one went round in circles. An ad covered the home screen. The accessibility tree still listed the Orders tab underneath, so Songil kept tapping it and kept opening a restaurant in the ad. All it had to do was press the X. But the X had no name, so Songil never knew it was there.
 
-Now it lists small unnamed buttons with their position, checks whether something is covering the target before a tap, and stops repeating a choice that has already failed twice on the same screen. On the next run it found the X by itself, closed the ad and answered in 35.8 s. That's one run, not a streak.
+Now it lists small unnamed buttons with their position and tells Codex which buttons can't actually be seen. On the next run it found the X by itself, closed the ad and answered in 35.8 s. That's one run, not a streak.
 
 Those runs were on Wi-Fi, with the requests sent over a cable. After midnight I switched to 5G. The coffee lookup answered in 8.6 s, starting with that order already open. Reordering a burger hasn't reached the payment screen yet. [More about this run](docs/trials.md#the-rewrite)
 
