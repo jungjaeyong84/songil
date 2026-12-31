@@ -133,3 +133,12 @@ December 31, 2026. A new app, one run per task, on an iPhone running iOS 27.4 ov
 - **Codex reported a usage limit** on four tasks in a row. A small question went through shortly afterwards. The app now waits and asks again, up to three times. The four tasks were rerun, and those are the times in the README.
 - **Coupang Eats failed twice.** The first run was cut off at 150 s. The second, with each step logged, alternated between Orders and Back until it ran out of steps at 144.7 s.
 - **Then it passed, once.** With unnamed buttons listed, it closed the ad, opened past orders and answered in 35.8 s. About 7 s of that went on two rejected answers: the proof it quoted spanned several lines, and the check only accepted one.
+
+### After midnight, on 5G
+
+Wi-Fi off, cable still attached for sending requests.
+
+- **Coffee lookup:** 8.6 s. The order was already open on screen, so this isn't comparable with the 41.0 s run.
+- **Coffee reorder:** Songil went back, found yesterday's order and pressed the reorder button. The shop was closed. It said so at 38.0 s.
+- **Burger reorder:** no run reached the payment screen. The ad fooled it again, one app's moving banners made XCTest wait up to a minute per step, one failed touch ended the whole test, and Codex was limited or slow. The furthest run pressed the reorder button in Coupang Eats after about 22 s, then the app quit.
+- **What changed:** Songil compares the accessibility tree with a picture of the screen and tells Codex which buttons can't actually be seen. It no longer uses a word list to spot payment buttons. Codex judges that from the screen, and I still confirm before money is spent.
