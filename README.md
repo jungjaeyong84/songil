@@ -20,6 +20,24 @@ One run logged a successful scroll, but the first order hadn't moved a pixel. Th
 
 Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. Codex reads the drink from a fresh screen. The phone then compares where the date and drink sit on that screen to check that they belong to the same order. Only if the positions are ambiguous does Codex take a second, independent look, without seeing the first answer.
 
+## Press the X
+
+On New Year's Eve I started over with a much smaller app. It runs as an XCUITest runner on the iPhone itself and opens from one icon, so nothing needs to be mirrored to a Mac. I gave it five things to look up, one run each.
+
+| Task | Result | Time |
+| --- | --- | ---: |
+| Work out 7 × 8 in Calculator | 56 | 14.9 s |
+| Read the temperature in Weather | Answered | 11.2 s |
+| Find the iOS version in Settings | Answered | 21.6 s |
+| Find my latest coffee in PassOrder | Answered. I checked: it was right. | 41.0 s |
+| Find my last Burger King order in Coupang Eats | **Failed** | 144.7 s |
+
+The last one went round in circles. An ad covered the home screen. The accessibility tree still listed the Orders tab underneath, so Songil kept tapping it and kept opening a restaurant in the ad. All it had to do was press the X. But the X had no name, so Songil never knew it was there.
+
+Now it lists small unnamed buttons with their position, checks whether something is covering the target before a tap, and stops repeating a choice that has already failed twice on the same screen. I haven't confirmed the fix on the phone yet.
+
+This was on Wi-Fi, with the requests sent over a cable. [More about this run](docs/trials.md#the-rewrite)
+
 ## 252
 
 The old goal was an answer within 60 seconds. For 252 I set a tighter one: three in a row, each within 30.

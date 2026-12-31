@@ -123,3 +123,12 @@ What the screens don't settle:
 ## What I'd try next
 
 Start with yesterday's order already in view, put the same drink on different dates, then interrupt a scroll with a new sheet. In the last case I'd want to see the phone discard its previous plan.
+
+## The rewrite
+
+December 31, 2026. A new app, one run per task, on an iPhone running iOS 27.4 over Wi-Fi. Requests were sent from a Mac over a cable; the screen reading and tapping ran on the phone. These runs aren't comparable with the coffee test above: the date filter wasn't opened first.
+
+- **It quit after 30 seconds.** A UI test runner opened from its icon has to leave the foreground once before the test can start. Otherwise XCTest gives up with `Failed to background test runner within 30.0s`. The app now steps back once by itself and returns.
+- **It waited for itself.** Bringing the runner back with `XCUIApplication.activate()` hung, because XCTest was waiting for that same app to become idle. The app now asks iOS to open it instead.
+- **Codex reported a usage limit** on four tasks in a row. A small question went through shortly afterwards. The app now waits and asks again, up to three times. The four tasks were rerun, and those are the times in the README.
+- **Coupang Eats failed twice.** The first run was cut off at 150 s. The second, with each step logged, alternated between Orders and Back until it ran out of steps at 144.7 s.
