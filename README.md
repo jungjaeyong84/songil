@@ -1,4 +1,4 @@
-# Songil · 손길
+# Songil (손길): an AI agent that uses your iPhone and Mac apps
 
 **English** · [한국어](README.ko.md)
 
@@ -8,7 +8,7 @@ On build 237, I watched the order history scroll past. There was the name of my 
 
 I'd seen the answer. I was still waiting for my phone to tell me.
 
-Songil is a personal project for controlling an iPhone and a Mac by voice or text. Codex looks at the screen, picks the next action, then checks what actually changed.
+Songil is a personal AI assistant I'm building to control iPhone and Mac apps by voice or text. Codex reads the screen, picks the next action, then checks what actually changed. On the iPhone, an XCUITest runner does the tapping on the device itself, without iPhone Mirroring or a jailbreak.
 
 Watching Skydive and [Mobile Dive](https://github.com/PallavAg/mobile-dive) made me curious about what happens after the demo. What if I left the app halfway through something? What if I asked the same question twice in a row? Songil is my own independent experiment.
 
