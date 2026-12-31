@@ -34,7 +34,7 @@ On New Year's Eve I started over with a much smaller app. It runs as an XCUITest
 
 The last one went round in circles. An ad covered the home screen. The accessibility tree still listed the Orders tab underneath, so Songil kept tapping it and kept opening a restaurant in the ad. All it had to do was press the X. But the X had no name, so Songil never knew it was there.
 
-Now it lists small unnamed buttons with their position, checks whether something is covering the target before a tap, and stops repeating a choice that has already failed twice on the same screen. I haven't confirmed the fix on the phone yet.
+Now it lists small unnamed buttons with their position, checks whether something is covering the target before a tap, and stops repeating a choice that has already failed twice on the same screen. On the next run it found the X by itself, closed the ad and answered in 35.8 s. That's one run, not a streak.
 
 This was on Wi-Fi, with the requests sent over a cable. [More about this run](docs/trials.md#the-rewrite)
 

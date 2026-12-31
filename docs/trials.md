@@ -132,3 +132,4 @@ December 31, 2026. A new app, one run per task, on an iPhone running iOS 27.4 ov
 - **It waited for itself.** Bringing the runner back with `XCUIApplication.activate()` hung, because XCTest was waiting for that same app to become idle. The app now asks iOS to open it instead.
 - **Codex reported a usage limit** on four tasks in a row. A small question went through shortly afterwards. The app now waits and asks again, up to three times. The four tasks were rerun, and those are the times in the README.
 - **Coupang Eats failed twice.** The first run was cut off at 150 s. The second, with each step logged, alternated between Orders and Back until it ran out of steps at 144.7 s.
+- **Then it passed, once.** With unnamed buttons listed, it closed the ad, opened past orders and answered in 35.8 s. About 7 s of that went on two rejected answers: the proof it quoted spanned several lines, and the check only accepted one.
