@@ -20,21 +20,21 @@ One run logged a successful scroll, but the first order hadn't moved a pixel. Th
 
 Now I count those separately. Did the sheet disappear? Did any rows move? Once yesterday's date comes into view, Songil stops scrolling. Codex reads the drink from a fresh screen. The phone then compares where the date and drink sit on that screen to check that they belong to the same order. Only if the positions are ambiguous does Codex take a second, independent look, without seeing the first answer.
 
-## 251
+## 252
 
-Three runs in a row, each starting with the date filter open. Between them I only read the result and put the starting screen back. No waiting for a limit to clear.
+The old goal was an answer within 60 seconds. For 252 I set a tighter one: three in a row, each within 30.
 
-| Run | Since previous start | Outcome |
-| --- | ---: | --- |
-| 1 | — | Americano in 35.6 s |
-| 2 | 63 s | Americano in 32.4 s |
-| 3 | 57 s | Americano in 33.7 s |
+| Run | Total | Model calls |
+| --- | ---: | ---: |
+| 1 | 30.1 s | 2 |
+| 2 | 27.1 s | 1 |
+| 3 | 26.2 s | 1 |
 
-**3/3** on the phone, with no HTTP 429. Each time the filter closed and the list moved once. In every run the model read the answer once, fresh, and the phone checked the on-screen positions of the date and drink. All three skipped the second model check. Run 1 made two model calls: one to decide the scroll, one to read the answer. Runs 2 and 3 reused the earlier conditional scroll decision and made one call each, for the answer.
+**2/3** made it. The first missed by 0.1 seconds, so I don't have three in a row yet. All three beat the old 60-second limit.
 
-An earlier 251 set also answered three times, but the list never moved. I left it out. Both orders in this test were the same drink, so I can't say yet whether it tells different drinks apart. I still don't know what the server meters.
+Each run closed the filter, moved the list once and gave the same coffee as its answer. I haven't checked that answer against the original order. No HTTP 429 appeared on screen, but I haven't seen the internal logs.
 
-I used a physical iPhone connected by cable and checked for 5G at the start and finish.
+These were run directly on the phone, without a Mac. I only have the result screens to go on. They show 5G at the start and finish, but can't confirm the gaps between runs or whether a cable was attached.
 
 [Field notes, including the runs that failed](docs/trials.md)
 

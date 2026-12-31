@@ -99,6 +99,27 @@ What this doesn't show:
 - Both orders were the same drink. Telling different drinks apart is untested.
 - Three runs without a 429 don't explain the earlier ones. I still don't know what the server meters or where the limit is.
 
+## 252
+
+New goal: three consecutive answers, each within 30 seconds. Results up to 251 were judged against 60 seconds and stay as they are.
+
+| Run | Total | Model | Screen reading | App switching | Model calls | Sheet closed | List moved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 30.1 s | 6.5 s | 8.0 s | 6.2 s | 2 | 1/1 | 1/1 |
+| 2 | 27.1 s | 4.1 s | 7.5 s | 6.2 s | 1 | 1/1 | 1/1 |
+| 3 | 26.2 s | 3.2 s | 7.4 s | 6.2 s | 1 | 1/1 | 1/1 |
+
+**2/3** within 30 seconds. Run 1 took 0.1 seconds too long, so the three-in-a-row goal isn't met. All three were under 60 seconds and gave the same coffee as the answer.
+
+These were run directly on the phone, without a Mac. The numbers come from the result screens. The 27.1-second run appeared in two overlapping screenshots, so I counted it once.
+
+What the screens don't settle:
+
+- The answers weren't compared separately with the original order.
+- No HTTP 429 was visible. The internal logs weren't checked.
+- 5G is shown only at the start and finish, not in between.
+- The gaps between runs and whether a cable was attached can't be verified.
+
 ## What I'd try next
 
 Start with yesterday's order already in view, put the same drink on different dates, then interrupt a scroll with a new sheet. In the last case I'd want to see the phone discard its previous plan.
