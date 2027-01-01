@@ -1,14 +1,24 @@
-# Songil (손길): an AI agent that uses your iPhone and Mac apps
+# Songil (손길) — an AI assistant for iPhone and Mac
 
 **English** · [한국어](README.ko.md)
+
+I’m building Songil so I can ask my iPhone or Mac to do things by voice or text. For iOS automation I run XCUITest on the phone itself, without mirroring or a jailbreak. Codex reads the screen, picks a move and checks the screen again after each tap or swipe.
+
+## The unread text I couldn’t find
+
+Messages on my Mac showed no unread conversations. Songil kept telling me I had unread texts. I’d counted rows that weren’t messages. Once I fixed that, I asked again from my iPhone. This time the Mac returned zero.
+
+Then I tried delivering the same test message twice. [What showed up in the chat, with a Python example](docs/messages.md)
+
+I haven’t tested a new text arriving on its own or sent a reply through Songil yet. Replies and support for KakaoTalk, Telegram and Instagram DMs are in development.
+
+## Yesterday’s coffee
 
 > What coffee did I order yesterday?
 
 On build 237, I watched the order history scroll past. There was the name of my coffee, right on the screen. Then Songil timed out.
 
 I'd seen the answer. I was still waiting for my phone to tell me.
-
-Songil is a personal AI assistant I'm building to control iPhone and Mac apps by voice or text. Codex reads the screen, picks the next action, then checks what actually changed. On the iPhone, an XCUITest runner does the tapping on the device itself, without iPhone Mirroring or a jailbreak.
 
 Watching Skydive and [Mobile Dive](https://github.com/PallavAg/mobile-dive) made me curious about what happens after the demo. What if I left the app halfway through something? What if I asked the same question twice in a row? Songil is my own independent experiment.
 
@@ -85,4 +95,4 @@ The replay uses invented orders and a few lines of Python to illustrate the chec
 python3 -m unittest discover -s tests -v
 ```
 
-This repo contains my field notes and a runnable replay. The app source and signed builds are private.
+This repo contains my field notes and runnable examples. The app source and signed builds are private.
