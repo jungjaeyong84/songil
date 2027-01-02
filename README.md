@@ -4,13 +4,19 @@
 
 I’m building Songil so I can ask my iPhone or Mac to do things by voice or text. For iOS automation I run XCUITest on the phone itself, without mirroring or a jailbreak. Codex reads the screen, picks a move and checks the screen again after each tap or swipe.
 
+## Anything due today?
+
+That's what I asked after installing the new version. My Mac found 20 unfinished tasks in Notion, listed the 12 oldest and added "and 8 more." It never told me whether anything was due today.
+
+The word "today" hadn't made it as far as Notion. [Where it got lost, and how the other questions went](docs/assistant.md)
+
 ## The unread text I couldn’t find
 
 Messages on my Mac showed no unread conversations. Songil kept telling me I had unread texts. I’d counted rows that weren’t messages. Once I fixed that, I asked again from my iPhone. This time the Mac returned zero.
 
 Then I tried delivering the same test message twice. [What showed up in the chat, with a Python example](docs/messages.md)
 
-I haven’t tested a new text arriving on its own or sent a reply through Songil yet. Replies and support for KakaoTalk, Telegram and Instagram DMs are in development.
+Since then a real text has shown up in Songil too. I tapped the button to see it in Messages and got a blank new message instead. I’m fixing that now. I still haven’t sent a real reply through Songil. Opening the right chat and replying from there, in KakaoTalk, Telegram and Instagram DMs as well, is in development.
 
 ## Yesterday’s coffee
 

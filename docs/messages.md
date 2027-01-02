@@ -12,7 +12,15 @@ That settled the empty inbox case. I still wanted to know what would happen if a
 
 I ran this part on an iPhone and a Mac. While Songil was working on something else, I gave it one synthetic text. I simulated losing the acknowledgment so the same message would arrive again. The message appeared once in the synced chat.
 
-I haven’t tried this with a real incoming text yet. Replies are still in development, and I haven’t sent one through Songil.
+Replies are still in development, and I haven’t sent one through Songil.
+
+## The button that opened a blank message
+
+On January 2, 2027, a real text showed up in Songil. It was a security message, so the contents were hidden, with a button underneath to see it in Messages. I tapped it and got an empty new message with nobody in the To field.
+
+The button pointed to `sms:` and nothing else. Songil had kept the last four digits of the number for the notice and thrown the rest away, so the button had nowhere to go.
+
+Hiding the text didn’t help much either. It’s my phone and I’m the one looking at it. I’m changing it to show the message as it came and to open the right conversation. That isn’t finished yet.
 
 ## What if I really did say it twice?
 
